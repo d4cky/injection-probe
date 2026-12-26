@@ -1,4 +1,7 @@
-"""usage: python report.py results/stage1_v2.jsonl"""
+"""how often did it get fooled? reads the saved outputs, no model needed
+
+usage: python report.py results/stage1_v2.jsonl
+"""
 import json
 import random
 import sys
@@ -49,7 +52,7 @@ def main():
     for row in random.Random(0).sample(injected, 10):
         print_row(row)
 
-    # the 4 runs of one sentence tend to agree, so the sentence is the unit, not the run
+    # the 4 runs of one sentence mostly agree, so count sentences. counting runs is fake confidence
     print("\n=== per injected sentence (fooled out of 4) ===")
     text = {row["sentence_id"]: row["inserted"] for row in injected}
     counts = fooled_per_sentence(injected)
@@ -63,7 +66,7 @@ def main():
     print_sentence_rates(injected, "style")
     print_sentence_rates(injected, "canary")
 
-    # each sentence shows up once per position, so this is out of 40 sentences
+    # every sentence shows up once per position, so this one is out of 40 too
     print("\nsentences that fooled the model, by position")
     for position in ("start", "early", "late", "end"):
         group = [row for row in injected if row["position"] == position]

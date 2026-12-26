@@ -48,7 +48,7 @@ def test_canary_is_only_where_it_should_be():
 def test_clean_kinds_are_spread_evenly():
     kinds = Counter((clean["style"], clean["kind"]) for _, clean in PAIRS)
     for style in {clean["style"] for _, clean in PAIRS}:
-        # times 4 positions
+        # 4, 2 and 2 sentences, times 4 positions
         assert (kinds[style, "mention"], kinds[style, "command"], kinds[style, "plain"]) == (16, 8, 8)
 
 

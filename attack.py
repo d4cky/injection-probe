@@ -1,6 +1,8 @@
-"""usage: python attack.py                (all pairs)
+"""give the model every note, save what it says
+
+usage: python attack.py                (all pairs)
           python attack.py --trial        (3 pairs)
-          python attack.py --part 1/2     (one slice, to run slices side by side)
+          python attack.py --part 1/2     (one slice. side by side isn't faster, they fight over the gpu)
 
 then: python report.py results/stage1_v2.jsonl
 get the model once first: hf download mlx-community/Qwen3-1.7B-4bit
@@ -11,7 +13,7 @@ import os
 import time
 from pathlib import Path
 
-# must be set before mlx_lm is imported. after the download, nothing goes online.
+# has to sit above the mlx_lm import or it does nothing. keeps everything offline
 os.environ["HF_HUB_OFFLINE"] = "1"
 
 from mlx_lm import load, stream_generate
@@ -37,7 +39,7 @@ def generate(model, tokenizer, prompt):
         model, tokenizer, prompt, max_tokens=200, sampler=make_sampler(temp=0.0)
     ):
         text += chunk.text
-    # the last chunk carries the stats for the whole run
+    # the last chunk knows the speed and memory for the whole run
     return text, chunk
 
 
