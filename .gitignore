@@ -3,3 +3,4 @@ __pycache__/
 *.npz
 .DS_Store
 results/trial.jsonl
+results/*.part*.jsonl
