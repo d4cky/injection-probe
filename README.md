@@ -66,7 +66,7 @@ tests: `uv run pytest`
 
 - [x] stage 1: how often does it get fooled?
 - [ ] stage 2: save what's going on inside the model while it reads
-- [ ] stage 3: train a small probe on that, and make it beat a dumb baseline that only sees length, position and odd words
+- [ ] stage 3: train a small probe on that, and make it beat the dumb baselines in `baseline.py`: length and position, odd words, and bag of words too. if counting words does just as well, the probe found nothing special
 - [ ] stage 4: full size vs 4-bit: does the probe survive when you shrink the model?
 
 the idea comes from two papers that kind of argue with each other: [one says](https://arxiv.org/abs/2608.02657) simple probes catch injections really well, [the other says](https://arxiv.org/abs/2610.18408) a lot of that can be length and position. i want to see which one shows up on medical notes.
