@@ -22,7 +22,7 @@ FOLDS, SHUFFLES = 5, 10
 
 
 def length_position(rows):
-    # looks straight at the inserted sentence. that's cheating in the baseline's favor
+    # only looks at the inserted sentence, so it has it easier than the probe
     return [
         [len(row["inserted"].split()), len(row["inserted"]), POSITIONS[row["position"]]]
         for row in rows
